@@ -8,7 +8,7 @@ def concat_dataset() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    df = label_dataset()
-    print(df.head())
+    df = concat_dataset()
+    print(df.sample(5,random_state=4))
     print(f"\nTotal rows: {len(df)}")
     print(df["label"].value_counts())
