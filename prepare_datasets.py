@@ -3,8 +3,12 @@ from config import NEGATIVEFILE, POSITIVEFILE, NEUTRALFILE
 
 
 def prepare_datasets():
-    """prepare_datasets: Covert readed df to a DataFrame"""
-    df_neg, df_pos, df_net = [load_dataset(file).columns.to_frame() for file in [NEGATIVEFILE, POSITIVEFILE, NEUTRALFILE]]
+    """prepare_datasets: Convert each readed df to a labeled DataFrame of tweets"""
+    df_neg, df_pos, df_net = [load_dataset(file).columns.to_frame(index=False, name="text") for file in [NEGATIVEFILE, POSITIVEFILE, NEUTRALFILE]]
+
+    df_neg["target"], df_neg["label"] = 0, "negative"
+    df_pos["target"], df_pos["label"] = 2, "positive"
+    df_net["target"], df_net["label"] = 1, "neutral"
 
     return df_neg, df_pos, df_net
 
