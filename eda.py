@@ -4,6 +4,13 @@ from clean_dataset import clean_dataset
 from concat_dataset import concat_dataset
 
 
+def duplicates_by_label(df: pd.DataFrame) -> None:
+    """Print how many duplicate tweets (after the first copy) each label has."""
+    dup_mask = df["tweets"].astype(str).duplicated(keep="first")
+    print("=== Duplicate tweets by label ===")
+    print(df[dup_mask]["label"].value_counts().to_string())
+
+
 def dataset_info(df: pd.DataFrame, top_n: int = 10) -> None:
     """Print a summary of the tweet dataset: sizes, labels, lengths, duplicates and common words."""
     tweets = df["tweets"].astype(str)
@@ -36,4 +43,7 @@ def dataset_info(df: pd.DataFrame, top_n: int = 10) -> None:
 
 
 if __name__ == "__main__":
-    dataset_info(clean_dataset(concat_dataset()))
+    df = clean_dataset(concat_dataset())
+    dataset_info(df)
+    print()
+    duplicates_by_label(df)
