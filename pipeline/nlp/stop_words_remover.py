@@ -5,13 +5,13 @@ from vaderSentiment.vaderSentiment import NEGATE
 STOP_WORDS = set(stopwords.words("english")) - set(NEGATE)
 
 
-def remove_stop_words(text: str) -> str:
-    """Remove English stopwords from the text, keeping negations."""
-    return " ".join(word for word in text.split() if word not in STOP_WORDS)
+def remove_stop_words(tokens: list[str]) -> list[str]:
+    """Remove English stopwords from a token list, keeping negations."""
+    return [token for token in tokens if token not in STOP_WORDS]
 
 
 def remove_stop_words_dataset(df: pd.DataFrame) -> pd.DataFrame:
-    """Replace the 'tweets' column with its text without stopwords."""
+    """Replace the 'tokens' column with its token list without stopwords."""
     df = df.copy()
-    df["tweets"] = df["tweets"].astype(str).apply(remove_stop_words)
+    df["tokens"] = df["tokens"].apply(remove_stop_words)
     return df
