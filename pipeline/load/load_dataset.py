@@ -1,5 +1,5 @@
 import pandas as pd
-from config import NEGATIVEFILE
+from pipeline.config import NEGATIVEFILE
 
 
 

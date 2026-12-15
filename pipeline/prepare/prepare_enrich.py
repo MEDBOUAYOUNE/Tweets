@@ -1,8 +1,8 @@
 import pandas as pd
 
-from clean_dataset import clean_text
-from config import ENRICH_TRAIN_FILE, ENRICH_VALIDATION_FILE
-from load_dataset import load_dataset
+from pipeline.clean.clean_dataset import clean_text
+from pipeline.config import ENRICH_TRAIN_FILE, ENRICH_VALIDATION_FILE
+from pipeline.load.load_dataset import load_dataset
 
 
 TARGETS = {"Negative": 0, "Neutral": 1, "Positive": 2}
@@ -38,6 +38,7 @@ def prepare_validation(path: str = ENRICH_VALIDATION_FILE) -> pd.DataFrame:
 if __name__ == "__main__":
     train = prepare_enrich()
     validation = prepare_validation()
+    # print(train.sample(10, random_state=20))
     print(f"Training: {len(train)} rows (in memory, no file written)")
     print(train["label"].value_counts().to_string())
     print(f"\nValidation: {len(validation)} rows (in memory, no file written)")

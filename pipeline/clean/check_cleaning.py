@@ -1,6 +1,6 @@
 import pandas as pd
-from concat_dataset import concat_dataset
-from config import URL_PATTERN, HTML_PATTERN, PUNCTUATION_PATTERN, EXTRA_SPACES_PATTERN, UNWANTED_PATTERN
+from pipeline.concat.concat_dataset import concat_dataset
+from pipeline.config import URL_PATTERN, HTML_PATTERN, PUNCTUATION_PATTERN, EXTRA_SPACES_PATTERN, UNWANTED_PATTERN
 
 
 
