@@ -8,9 +8,12 @@ from pipeline.nlp.tokenizer import tokenize_dataset
 from pipeline.nlp.stop_words_remover import remove_stop_words_dataset
 
 
-# def nlp_process(df: pd.DataFrame) -> pd.DataFrame:
-#     """Run the NLP steps on the cleaned 'tweets' column (currently: stemming)."""
-#     return stem_dataset(df)
+def nlp_process(df: pd.DataFrame) -> pd.DataFrame:
+    """Run the NLP steps on the cleaned 'tweets' column: tokenize, remove stopwords, rejoin, stem."""
+    df = tokenize_dataset(df)
+    df = remove_stop_words_dataset(df)
+    # df["tweets"] = df["tokens"].apply(" ".join)
+    return stem_dataset(df)
 
 
 if __name__ == "__main__":
