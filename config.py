@@ -8,3 +8,5 @@ HTML_PATTERN = r"<[^>]+>"                        # <p>Hello</p>
 PUNCTUATION_PATTERN = r"[!-/:-@\[-`{-~]"         # hello!!! (ASCII punctuation)
 EXTRA_SPACES_PATTERN = r"\s{2,}|^\s|\s$"         # "hello   world", leading/trailing spaces
 UNWANTED_PATTERN = r"[^\x00-\x7F]"               # non-ASCII symbols such as emoji
+
+ENRICH_TRAIN_FILE = "./enrich_data/twitter_training.csv"
