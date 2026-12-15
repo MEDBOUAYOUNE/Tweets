@@ -1,7 +1,7 @@
 import pandas as pd
 
 from clean_dataset import clean_text
-from config import ENRICH_TRAIN_FILE
+from config import ENRICH_TRAIN_FILE, ENRICH_VALIDATION_FILE
 from load_dataset import load_dataset
 
 
@@ -30,7 +30,15 @@ def prepare_enrich(path: str = ENRICH_TRAIN_FILE) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+def prepare_validation(path: str = ENRICH_VALIDATION_FILE) -> pd.DataFrame:
+    """Prepare the enrich validation file the same way as the training file."""
+    return prepare_enrich(path)
+
+
 if __name__ == "__main__":
-    df = prepare_enrich()
-    print(f"Prepared {len(df)} rows (in memory, no file written)")
-    print(df["label"].value_counts().to_string())
+    train = prepare_enrich()
+    validation = prepare_validation()
+    print(f"Training: {len(train)} rows (in memory, no file written)")
+    print(train["label"].value_counts().to_string())
+    print(f"\nValidation: {len(validation)} rows (in memory, no file written)")
+    print(validation["label"].value_counts().to_string())
