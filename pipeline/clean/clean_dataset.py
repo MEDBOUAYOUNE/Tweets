@@ -1,6 +1,5 @@
 import re
 import pandas as pd
-from pipeline.concat.concat_dataset import concat_dataset
 from pipeline.config import EXTRA_SPACES_PATTERN, PUNCTUATION_PATTERN, UNWANTED_PATTERN, URL_PATTERN
 
 
@@ -22,6 +21,8 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
+    from pipeline.concat.concat_dataset import concat_dataset
+
     df = clean_dataset(concat_dataset())
     print(df.sample(5))
     print(f"\nTotal rows: {len(df)}")

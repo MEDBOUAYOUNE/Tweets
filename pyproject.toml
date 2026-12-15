@@ -13,6 +13,9 @@ dependencies = [
     "scikit-learn",
     "matplotlib",
     "seaborn",
+    "nltk",
+    "vaderSentiment",
+    "xgboost",
 ]
 
 [tool.setuptools.packages.find]
