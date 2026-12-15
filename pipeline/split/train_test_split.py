@@ -1,8 +1,8 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from clean_dataset import clean_dataset
-from concat_dataset import concat_dataset
-from remove_empty_duplicates import remove_empty_and_duplicates
+from pipeline.clean.clean_dataset import clean_dataset
+from pipeline.concat.concat_dataset import concat_dataset
+from pipeline.dedupe.remove_empty_duplicates import remove_empty_and_duplicates
 
 
 def split_dataset(df: pd.DataFrame, random_state: int = 42):

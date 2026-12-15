@@ -1,7 +1,7 @@
 from collections import Counter
 import pandas as pd
-from clean_dataset import clean_dataset
-from concat_dataset import concat_dataset
+from pipeline.clean.clean_dataset import clean_dataset
+from pipeline.concat.concat_dataset import concat_dataset
 
 
 def duplicates_by_label(df: pd.DataFrame) -> None:

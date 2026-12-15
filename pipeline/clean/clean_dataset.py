@@ -1,7 +1,7 @@
 import re
 import pandas as pd
-from concat_dataset import concat_dataset
-from config import EXTRA_SPACES_PATTERN, PUNCTUATION_PATTERN, UNWANTED_PATTERN, URL_PATTERN
+from pipeline.concat.concat_dataset import concat_dataset
+from pipeline.config import EXTRA_SPACES_PATTERN, PUNCTUATION_PATTERN, UNWANTED_PATTERN, URL_PATTERN
 
 
 def clean_text(text: str) -> str:

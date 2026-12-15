@@ -1,5 +1,5 @@
-from load_dataset import load_dataset
-from config import NEGATIVEFILE, POSITIVEFILE, NEUTRALFILE
+from pipeline.load.load_dataset import load_dataset
+from pipeline.config import NEGATIVEFILE, POSITIVEFILE, NEUTRALFILE
 
 
 def prepare_datasets():

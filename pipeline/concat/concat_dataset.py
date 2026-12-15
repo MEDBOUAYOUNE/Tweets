@@ -1,5 +1,5 @@
 import pandas as pd
-from prepare_datasets import prepare_datasets
+from pipeline.prepare.prepare_datasets import prepare_datasets
 
 
 def concat_dataset() -> pd.DataFrame:
